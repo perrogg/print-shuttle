@@ -1,4 +1,4 @@
-```yaml
+
 name: Build Print Shuttle
 
 on:
@@ -54,4 +54,3 @@ jobs:
           path: out/
           if-no-files-found: error
           retention-days: 7
-```
