@@ -26,6 +26,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Set default language
+        run: |
+          sed -i 's/defaultLocale: "en"/defaultLocale: "zh"/' i18n/routing.ts
+          
       - name: Run lint
         run: npm run lint
 
