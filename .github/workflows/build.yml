@@ -32,20 +32,21 @@ jobs:
       - name: Build static site
         run: npm run build
 
-      - name: Set Chinese as root homepage
+      - name: Inspect static export
         run: |
-          set -e
+          echo "===== out directory ====="
+          find out -maxdepth 4 -type f | sort | head -n 200
 
-          echo "Checking exported language pages..."
+          echo ""
+          echo "===== HTML files ====="
+          find out -type f -name "*.html" | sort
 
-          test -f out/zh/index.html
-          test -f out/en/index.html
-
-          echo "Replacing root homepage with Chinese homepage..."
-          cp out/zh/index.html out/index.html
-
-          echo "Root homepage language:"
-          grep -o '<html[^>]*>' out/index.html | head -n 1
+          echo ""
+          echo "===== HTML language tags ====="
+          find out -type f -name "*.html" | while read file; do
+            echo "--- $file"
+            grep -o '<html[^>]*>' "$file" | head -n 1 || true
+          done
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
