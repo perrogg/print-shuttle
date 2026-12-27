@@ -29,24 +29,13 @@ jobs:
       - name: Run lint
         run: npm run lint
 
+      - name: Set default language
+        run: |
+          sed -i 's/defaultLocale: "en"/defaultLocale: "zh"/' i18n/routing.ts
+          grep -n 'defaultLocale' i18n/routing.ts
+
       - name: Build static site
         run: npm run build
-
-      - name: Inspect static export
-        run: |
-          echo "===== out directory ====="
-          find out -maxdepth 4 -type f | sort | head -n 200
-
-          echo ""
-          echo "===== HTML files ====="
-          find out -type f -name "*.html" | sort
-
-          echo ""
-          echo "===== HTML language tags ====="
-          find out -type f -name "*.html" | while read file; do
-            echo "--- $file"
-            grep -o '<html[^>]*>' "$file" | head -n 1 || true
-          done
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -55,3 +44,4 @@ jobs:
           path: out/
           if-no-files-found: error
           retention-days: 7
+          
