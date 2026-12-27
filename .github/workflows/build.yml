@@ -29,11 +29,6 @@ jobs:
       - name: Run lint
         run: npm run lint
 
-      - name: Set default language
-        run: |
-          sed -i 's/defaultLocale: "en"/defaultLocale: "zh"/' i18n/routing.ts
-          grep -n 'defaultLocale' i18n/routing.ts
-
       - name: Build static site
         run: npm run build
 
@@ -44,4 +39,3 @@ jobs:
           path: out/
           if-no-files-found: error
           retention-days: 7
-          
