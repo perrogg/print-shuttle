@@ -1,4 +1,4 @@
-
+```yaml
 name: Build Print Shuttle
 
 on:
@@ -26,15 +26,26 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Set default language
-        run: |
-          sed -i 's/defaultLocale: "en"/defaultLocale: "zh"/' i18n/routing.ts
-          
       - name: Run lint
         run: npm run lint
 
       - name: Build static site
         run: npm run build
+
+      - name: Set Chinese as root homepage
+        run: |
+          set -e
+
+          echo "Checking exported language pages..."
+
+          test -f out/zh/index.html
+          test -f out/en/index.html
+
+          echo "Replacing root homepage with Chinese homepage..."
+          cp out/zh/index.html out/index.html
+
+          echo "Root homepage language:"
+          grep -o '<html[^>]*>' out/index.html | head -n 1
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -43,3 +54,4 @@ jobs:
           path: out/
           if-no-files-found: error
           retention-days: 7
+```
